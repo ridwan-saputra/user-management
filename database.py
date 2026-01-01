@@ -1,10 +1,10 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 
-DATABASE_URL = "sqlite:///USER.db"
+DATABASE_URL = "sqlite:///user.db"
 
 engine = create_engine(
-    DATABASE_URL, echo=True
+    DATABASE_URL, echo=True, connect_args={"check_same_thread":False}
 )
 
 SessionLocal = sessionmaker(
@@ -13,9 +13,5 @@ SessionLocal = sessionmaker(
     autocommit=False
 )
 
-db = SessionLocal()
-
 class Base(DeclarativeBase):
     pass
-
-Base.metadata.create_all(engine)
